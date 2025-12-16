@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A Small Confession 🐻</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e0, #fff1f5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 25px;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+      position: relative;
+    }
+
+    .bear {
+      font-size: 70px;
+      margin-bottom: 10px;
+      animation: bounce 2s infinite;
+    }
+
+    h1 {
+      color: #ff5c8a;
+    }
+
+    p {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      margin-top: 15px;
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      font-size: 15px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #yes {
+      background: #ff5c8a;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      position: absolute;
+      right: 0;
+    }
+
+    #confession {
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    .name {
+      font-weight: bold;
+      color: #ff5c8a;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background music -->
+  <audio id="bgm" loop>
+    <source src="season.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <div class="bear">🐻</div>
+
+    <h1>Hi…</h1>
+
+    <p>
+      I know you don’t know me, but are you willing to read my confession?
+    </p>
+
+    <div class="buttons">
+      <button id="yes" onclick="showConfession()">Yes 💗</button>
+      <button id="no">No 🙃</button>
+    </div>
+
+    <div id="confession">
+      <p>I’ve been admiring you for about three years now.</p>
+
+      <p>
+        I’ll be straightforward—I just want to tell you this: please learn how to
+        lean on someone’s shoulder when you’re struggling. I’ve always noticed
+        your reposts, and I know I shouldn’t have stalked you, but trust me,
+        I didn’t do it for my own pleasure. I did it to reassure myself that
+        you’re okay.
+      </p>
+
+      <p>
+        This might sound weird to you, but I’ve always included you in my prayers.
+      </p>
+
+      <p>
+        That’s all I wanted to say. Stay positive,
+        <span class="name">Lex</span>.
+        I hope you find someone who can meet all your needs.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    function moveNoButton() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // NO button always escapes
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    function showConfession() {
+      document.getElementById("confession").style.display = "block";
+
+      // play music after interaction
+      document.getElementById("bgm").play();
+    }
+  </script>
+
+</body>
+</html>
